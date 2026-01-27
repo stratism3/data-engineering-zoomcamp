@@ -16,7 +16,6 @@ dtype = {
     "mta_tax": "float64",
     "tip_amount": "float64",
     "tolls_amount": "float64",
-    "ehail_fee": "float64",
     "improvement_surcharge": "float64",
     "total_amount": "float64",
     "payment_type": "Int64",
@@ -39,7 +38,7 @@ parse_dates = [
 @click.option('--year', default=2025, type=int, help='Year of the data')
 @click.option('--month', default=11, type=int, help='Month of the data')
 @click.option('--target-table', default='green_taxi_data', help='Target table name')
-@click.option('--chunksize', default=10**5, type=int, help='Chunk size for ingestion')
+@click.option('--chunksize', default=10**4, type=int, help='Chunk size for ingestion')
 
 def run(pg_user, pg_pass, pg_host, pg_port, pg_db, year, month, target_table, chunksize):
     '''
@@ -52,7 +51,7 @@ def run(pg_user, pg_pass, pg_host, pg_port, pg_db, year, month, target_table, ch
 
     df = pd.read_parquet(url)
     
-    # Convert datetime columns
+    # Convert datetime columns to dates only (YYYY-MM-DD)
     for col in parse_dates:
         if col in df.columns:
             df[col] = pd.to_datetime(df[col])
