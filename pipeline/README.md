@@ -3,17 +3,14 @@
 ## Question 1
 To determine the version of pip in the python:3.13 image, I executed the following commands in a new Terminal:
 
-(1)
-cd pipeline
+(1) cd pipeline
 
-(2)
-docker run -it \
+(2) docker run -it \
     --rm \
     --entrypoint=bash \
     python:3.13
 
-(3)
-pip --version
+(3) pip --version
 
 The output of the last command:
 pip 25.3 from /usr/local/lib/python3.13/site-packages/pip (python 3.13)
@@ -25,7 +22,6 @@ Since pgadmin connects inside the container, the hostname and port pair that the
 I used the scripts parquet_data_ingest.py and csv_data_ingest.py to create the tables in the database. To run the scripts I executed the following commands:
 
 - For the parquet file:
-
 uv run python parquet_data_ingest.py \
   --pg-user=root \
   --pg-pass=root \
@@ -37,7 +33,6 @@ uv run python parquet_data_ingest.py \
   --target-table=green_taxi_trips_2025
 
 - For the csv file:
-
 uv run python csv_data_ingest.py \
   --pg-user=root \
   --pg-pass=root \
