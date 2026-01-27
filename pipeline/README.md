@@ -25,6 +25,7 @@ Since pgadmin connects inside the container, the hostname and port pair that the
 I used the scripts parquet_data_ingest.py and csv_data_ingest.py to create the tables in the database. To run the scripts I executed the following commands:
 
 - For the parquet file:
+
 uv run python parquet_data_ingest.py \
   --pg-user=root \
   --pg-pass=root \
@@ -36,6 +37,7 @@ uv run python parquet_data_ingest.py \
   --target-table=green_taxi_trips_2025
 
 - For the csv file:
+
 uv run python csv_data_ingest.py \
   --pg-user=root \
   --pg-pass=root \
